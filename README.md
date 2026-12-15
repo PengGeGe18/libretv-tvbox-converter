@@ -33,47 +33,16 @@ GitHub 的定时任务可能延迟执行；它不是精确计时服务。
 生成文件可使用以下订阅地址形式（把 `OWNER` 和 `REPO` 替换成自己的仓库名）：
 
 ```text
-https://raw.githubusercontent.com/OWNER/REPO/main/dist/tvbox.json
+https://raw.githubusercontent.com/PengGeGe18/libretv-tvbox-converter/main/dist/tvbox.json
 ```
 
 如果访问 raw 较慢，也可尝试：
 
 ```text
-https://cdn.jsdelivr.net/gh/OWNER/REPO@main/dist/tvbox.json
+https://cdn.jsdelivr.net/gh/PengGeGe18/libretv-tvbox-converter@main/dist/tvbox.json
 ```
 
 jsDelivr 有缓存，更新可能不会立即显示。
-
-## 本地运行
-
-要求 Node.js 20 或更新版本，不需要安装第三方依赖。
-
-```bash
-npm run check
-npm run convert
-```
-
-本地转换使用固定的测试数据：
-
-```bash
-npm run convert:local
-```
-
-也可以指定输入文件、上游 URL 和输出目录：
-
-```bash
-node scripts/convert.mjs --input test/fixture.json --out dist-test
-node scripts/convert.mjs --url "https://example.org/sources.json" --out dist-test
-```
-
-可用环境变量：
-
-| 变量 | 默认值 | 说明 |
-|---|---|---|
-| `SOURCE_URL` | 上游 jsDelivr 地址 | 上游 JSON 地址 |
-| `FETCH_TIMEOUT_MS` | `20000` | 下载超时毫秒数 |
-| `MIN_VOD_SOURCES` | `1` | 低于该数量时拒绝输出 |
-| `MIN_LIVE_SOURCES` | `1` | 低于该数量时拒绝输出 |
 
 ## 转换规则
 
@@ -109,31 +78,6 @@ node scripts/convert.mjs --url "https://example.org/sources.json" --out dist-tes
 - `parses` 默认为空；若某个客户端要求自定义解析器，请仅添加你有权使用且可信的配置。
 - `flags` 是常见播放器站点识别关键字列表，不代表所有解析规则都适用于你的客户端。
 - 校验通过只代表结构有效，不代表每个第三方服务在线、合法授权状态已核实或一定能播放。
-
-## 故障排查
-
-- **Actions 没有运行**：确认仓库已启用 Actions；定时任务通常只在默认分支执行。
-- **提交被拒绝**：检查 Workflow permissions 是否为 Read and write。
-- **上游 JSON 结构变化**：查看 Actions 日志；更新 `validateSourceDocument()` 中的校验规则前先检查上游结构。
-- **不想覆盖旧文件**：本程序会先验证所有输入，再写临时文件并重命名；上游请求或结构校验失败时不会进入生成步骤。
-- **源数量异常减少**：提高 `MIN_VOD_SOURCES` / `MIN_LIVE_SOURCES`，设置为你能接受的下限。
-
-## 项目结构
-
-```text
-.
-├── .github/workflows/update.yml
-├── scripts/convert.mjs
-├── test/fixture.json
-│   └── upstream-snapshot.json  # 初始上游快照，用于离线复现
-├── dist/
-│   ├── tvbox.json
-│   ├── report.json
-│   └── live-sources.json
-├── package.json
-└── README.md
-```
-
 ## 许可与来源
 
 本项目代码可按你自己的需要使用和修改。上游数据的再分发许可与源服务条款应分别确认；上游源地址的所有权及授权不因转换而改变。
