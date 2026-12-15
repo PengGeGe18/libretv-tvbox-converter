@@ -1,9 +1,9 @@
 {
   "success": true,
-  "generatedAt": "2026-12-15T00:00:00.000Z",
+  "generatedAt": "2026-12-15T09:55:27.987Z",
   "upstream": "https://cdn.jsdelivr.net/gh/rss1126/libretv-sources@main/libretv-sources.json",
   "upstreamMetadata": {
-    "name": "LibreTV sources snapshot",
+    "name": "豆包整理 · 短剧+影视+直播 全量源",
     "version": 3,
     "snapshotDate": "2026-11-21"
   },

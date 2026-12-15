@@ -365,7 +365,7 @@
       "changeable": 1
     },
     {
-      "key": "cms-source-8235fdb3",
+      "key": "cms-2-8235fdb3",
       "name": "天涯资源②",
       "type": 1,
       "api": "https://tyyszyapi.com/api.php/provide/vod",
@@ -375,7 +375,7 @@
       "changeable": 1
     },
     {
-      "key": "cms-source-06032418",
+      "key": "cms-2-06032418",
       "name": "非凡资源②",
       "type": 1,
       "api": "https://ffzy5.tv/api.php/provide/vod",
@@ -385,7 +385,7 @@
       "changeable": 1
     },
     {
-      "key": "cms-source-c4cb6351",
+      "key": "cms-3-c4cb6351",
       "name": "红牛资源③",
       "type": 1,
       "api": "https://www.hongniuzy3.com/api.php/provide/vod",
@@ -395,7 +395,7 @@
       "changeable": 1
     },
     {
-      "key": "cms-source-ddda44ab",
+      "key": "cms-2-ddda44ab",
       "name": "金鹰点播②",
       "type": 1,
       "api": "https://jinyingzy.com/api.php/provide/vod",
@@ -405,7 +405,7 @@
       "changeable": 1
     },
     {
-      "key": "cms-source-ffb12753",
+      "key": "cms-3-ffb12753",
       "name": "金鹰点播③",
       "type": 1,
       "api": "https://jyzyapi.com/provide/vod",
@@ -415,7 +415,7 @@
       "changeable": 1
     },
     {
-      "key": "cms-source-34d17442",
+      "key": "cms-2-34d17442",
       "name": "无尽资源②",
       "type": 1,
       "api": "https://api.wujinapi.cc/api.php/provide/vod",
@@ -425,7 +425,7 @@
       "changeable": 1
     },
     {
-      "key": "cms-source-47703ae5",
+      "key": "cms-3-47703ae5",
       "name": "无尽资源③",
       "type": 1,
       "api": "https://api.wujinapi.net/api.php/provide/vod",
@@ -466,10 +466,10 @@
   "ads": [],
   "_generated": {
     "generator": "libretv-tvbox-converter",
-    "generatedAt": "2026-12-15T00:00:00.000Z",
+    "generatedAt": "2026-12-15T09:55:27.987Z",
     "upstream": "https://cdn.jsdelivr.net/gh/rss1126/libretv-sources@main/libretv-sources.json",
     "upstreamVersion": 3,
     "upstreamSnapshotDate": "2026-11-21",
-    "note": "Initial snapshot generated from the upstream JSON structure observed on 2026-12-15. Compatibility depends on each provider and target TVBox fork."
+    "note": "Generated from source URL lists. Site/player compatibility depends on each upstream provider and the target TVBox fork."
   }
 }
