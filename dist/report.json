@@ -1,0 +1,22 @@
+{
+  "success": true,
+  "generatedAt": "2026-12-15T00:00:00.000Z",
+  "upstream": "https://cdn.jsdelivr.net/gh/rss1126/libretv-sources@main/libretv-sources.json",
+  "upstreamMetadata": {
+    "name": "LibreTV sources snapshot",
+    "version": 3,
+    "snapshotDate": "2026-11-21"
+  },
+  "counts": {
+    "vodSourcesInput": 39,
+    "liveSourcesInput": 8,
+    "sitesOutput": 39,
+    "livesOutput": 8
+  },
+  "warnings": [],
+  "limitations": [
+    "本转换器只将点播接口映射为 TVBox CMS/type=1 站点；不会自动生成缺失的 Spider/JAR/DRPY 适配器。",
+    "直播源以原始 M3U/TXT URL 写入 lives；播放能力取决于目标 TVBox 版本及源格式。",
+    "转换成功只代表数据结构通过校验，不代表第三方源在线或内容可播放。"
+  ]
+}

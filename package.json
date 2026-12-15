@@ -1,0 +1,16 @@
+{
+  "name": "libretv-tvbox-converter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Convert LibreTV source subscription JSON into a TVBox-compatible config.",
+  "type": "module",
+  "scripts": {
+    "convert": "node scripts/convert.mjs",
+    "convert:local": "node scripts/convert.mjs --input test/fixture.json",
+    "check": "node --check scripts/convert.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,61 @@
+name: Update TVBox Config
+
+on:
+  schedule:
+    # Daily at 02:17 UTC (10:17 China Standard Time).
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/**"
+      - "package.json"
+      - ".github/workflows/update.yml"
+      - "test/fixture.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-tvbox-config
+  cancel-in-progress: false
+
+jobs:
+  convert:
+    name: Fetch, validate and convert
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check JavaScript syntax
+        run: npm run check
+
+      - name: Convert upstream source JSON
+        env:
+          SOURCE_URL: https://cdn.jsdelivr.net/gh/rss1126/libretv-sources@main/libretv-sources.json
+          FETCH_TIMEOUT_MS: "25000"
+          MIN_VOD_SOURCES: "1"
+          MIN_LIVE_SOURCES: "1"
+        run: npm run convert
+
+      - name: Verify generated JSON
+        run: |
+          node -e "const fs=require('fs'); for (const f of ['dist/tvbox.json','dist/report.json','dist/live-sources.json']) JSON.parse(fs.readFileSync(f,'utf8')); const c=JSON.parse(fs.readFileSync('dist/tvbox.json','utf8')); if (!Array.isArray(c.sites)||!Array.isArray(c.lives)) process.exit(1); if (!c.sites.length||!c.lives.length) process.exit(1); console.log('Generated JSON validation passed:', c.sites.length, 'sites,', c.lives.length, 'lives');"
+
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/tvbox.json dist/report.json dist/live-sources.json
+          if git diff --cached --quiet; then
+            echo "No generated changes."
+          else
+            git commit -m "chore: update generated TVBox config"
+            git push
+          fi

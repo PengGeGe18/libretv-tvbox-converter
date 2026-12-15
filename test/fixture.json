@@ -1,0 +1,25 @@
+{
+  "name": "Fixture sources",
+  "version": 3,
+  "snapshotDate": "2026-01-01",
+  "sources": [
+    {
+      "name": "Example CMS",
+      "url": "https://example.com/api.php/provide/vod"
+    },
+    {
+      "name": "Example CMS mirror",
+      "url": "https://mirror.example.com/api.php/provide/vod"
+    }
+  ],
+  "liveSources": [
+    {
+      "name": "Example IPTV M3U",
+      "url": "https://example.com/playlist.m3u"
+    },
+    {
+      "name": "Example IPTV TXT",
+      "url": "https://example.com/playlist.txt"
+    }
+  ]
+}
